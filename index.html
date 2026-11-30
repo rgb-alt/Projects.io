@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reynnier Greg Banaban | Bootcamp Portfolio</title>
+<meta name="description" content="Data analytics, machine learning, and NLP/LLM projects from the bootcamp by Reynnier Greg Banaban.">
+<meta property="og:title" content="Reynnier Greg Banaban | Bootcamp Portfolio">
+<meta property="og:description" content="Data analytics, machine learning, and NLP/LLM projects from the bootcamp.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%235eead4'/><text x='50' y='64' font-size='42' font-family='Arial' font-weight='700' text-anchor='middle' fill='%230b0f19'>RGB</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0f19;
+    --surface: #131a2a;
+    --surface-2: #1a2338;
+    --border: rgba(255,255,255,0.08);
+    --text: #e6e9f2;
+    --muted: #9aa4bd;
+    --accent: #5eead4;
+    --accent-2: #818cf8;
+    --done: #34d399;
+    --radius: 16px;
+  }
+  [data-theme="light"] {
+    --bg: #f5f7fb;
+    --surface: #ffffff;
+    --surface-2: #eef2f9;
+    --border: rgba(15,23,42,0.08);
+    --text: #0f172a;
+    --muted: #55607a;
+    --accent: #0d9488;
+    --accent-2: #4f46e5;
+    --done: #059669;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--bg); color: var(--text);
+    line-height: 1.6; transition: background .3s, color .3s;
+  }
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible, button:focus-visible {
+    outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px;
+  }
+  img { max-width: 100%; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+  section { padding: 96px 0; }
+  h2 { font-size: 2rem; font-weight: 700; margin-bottom: 8px; }
+  .eyebrow {
+    color: var(--accent); font-size: .8rem; font-weight: 600;
+    letter-spacing: .14em; text-transform: uppercase; margin-bottom: 8px;
+  }
+  .section-sub { color: var(--muted); margin-bottom: 40px; max-width: 640px; }
+
+  /* Nav */
+  .navbar {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 24px;
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .logo { font-weight: 800; font-size: 1.2rem; color: var(--accent); }
+  .nav-links { display: flex; align-items: center; gap: 22px; }
+  .nav-links a {
+    color: var(--muted); font-size: .92rem; font-weight: 500;
+    transition: color .2s; position: relative; padding: 4px 0;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--text); }
+  .nav-links a.active::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: -4px;
+    height: 2px; border-radius: 2px; background: var(--accent);
+  }
+  .nav-right { display: flex; align-items: center; gap: 10px; }
+  #theme-toggle, #menu-toggle {
+    background: var(--surface); border: 1px solid var(--border);
+    color: var(--text); border-radius: 999px; padding: 6px 12px;
+    cursor: pointer; font-size: 1rem; font-family: inherit;
+  }
+  #menu-toggle { display: none; }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh; display: flex; align-items: center; padding-top: 80px;
+    background:
+      radial-gradient(900px 500px at 85% -10%, color-mix(in srgb, var(--accent-2) 22%, transparent), transparent),
+      radial-gradient(700px 500px at -10% 110%, color-mix(in srgb, var(--accent) 18%, transparent), transparent);
+  }
+  .hero .hello { color: var(--accent); font-weight: 500; }
+  .hero h1 { font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 800; line-height: 1.1; margin: 8px 0 12px; }
+  .hero h2 { font-size: clamp(1.3rem, 3vw, 1.8rem); color: var(--muted); font-weight: 500; margin-bottom: 20px; }
+  .hero p.desc { max-width: 620px; color: var(--muted); font-size: 1.05rem; margin-bottom: 32px; }
+  .btn {
+    display: inline-block; padding: 12px 22px; border-radius: 10px;
+    font-weight: 600; font-size: .95rem; transition: transform .2s, box-shadow .2s;
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn-primary { background: var(--accent); color: #042f2e; margin-right: 12px; }
+  .btn-primary:hover { box-shadow: 0 10px 30px -10px var(--accent); }
+  .btn-secondary { border: 1px solid var(--border); background: var(--surface); }
+  .btn-secondary:hover { border-color: var(--accent); }
+
+  /* Cards */
+  .card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 28px;
+  }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .about-grid p { color: var(--muted); }
+
+  /* Milestones */
+  .milestone { margin-bottom: 56px; }
+  .milestone-head {
+    display: flex; align-items: center; gap: 16px; margin-bottom: 20px;
+    padding-bottom: 16px; border-bottom: 1px solid var(--border);
+  }
+  .milestone-num {
+    width: 52px; height: 52px; border-radius: 14px; flex-shrink: 0;
+    display: grid; place-items: center; font-weight: 800; font-size: 1.1rem;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #fff;
+  }
+  .milestone-title { font-size: 1.35rem; font-weight: 700; }
+  .milestone-sub { color: var(--muted); font-size: .92rem; }
+  .status {
+    margin-left: auto; font-size: .82rem; font-weight: 600;
+    color: var(--done); background: color-mix(in srgb, var(--done) 14%, transparent);
+    padding: 6px 12px; border-radius: 999px; white-space: nowrap;
+  }
+  .project-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .project {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 26px;
+    display: flex; flex-direction: column; transition: transform .25s, border-color .25s;
+  }
+  .project:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .project .icon { font-size: 1.8rem; margin-bottom: 10px; }
+  .project h3 { font-size: 1.12rem; margin-bottom: 8px; }
+  .project p { color: var(--muted); font-size: .94rem; flex: 1; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+  .tags span {
+    font-size: .76rem; padding: 4px 10px; border-radius: 6px;
+    background: var(--surface-2); color: var(--accent); font-weight: 500;
+  }
+  .project .link { font-weight: 600; font-size: .92rem; color: var(--accent-2); }
+  .project .link:hover { text-decoration: underline; }
+  .capstone {
+    border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+    background: linear-gradient(160deg, var(--surface), color-mix(in srgb, var(--accent) 8%, var(--surface)));
+  }
+
+  /* Filters */
+  .filters { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
+  .filter-btn {
+    background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+    padding: 8px 16px; border-radius: 999px; cursor: pointer;
+    font-family: inherit; font-size: .88rem; font-weight: 500; transition: all .2s;
+  }
+  .filter-btn:hover { color: var(--text); border-color: var(--accent); }
+  .filter-btn[aria-pressed="true"] {
+    background: var(--accent); color: #042f2e; border-color: var(--accent);
+  }
+  .project[hidden] { display: none; }
+  .empty-note { color: var(--muted); display: none; margin-top: 12px; }
+
+  /* Skills */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+  .skill-box h3 { font-size: 1rem; margin-bottom: 14px; color: var(--accent); }
+  .skill-box ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+  .skill-box li { color: var(--muted); font-size: .94rem; }
+  .skill-box li::before { content: "▹ "; color: var(--accent-2); }
+
+  /* Stats */
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
+  .stats img { width: 100%; border-radius: var(--radius); }
+
+  footer {
+    text-align: center; padding: 32px 0; color: var(--muted);
+    border-top: 1px solid var(--border); font-size: .9rem;
+  }
+
+  /* Back to top */
+  #back-to-top {
+    position: fixed; right: 22px; bottom: 22px; z-index: 40;
+    width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--border);
+    background: var(--surface); color: var(--text); font-size: 1.2rem; cursor: pointer;
+    opacity: 0; pointer-events: none; transform: translateY(10px);
+    transition: opacity .3s, transform .3s;
+  }
+  #back-to-top.show { opacity: 1; pointer-events: auto; transform: none; }
+  #back-to-top:hover { border-color: var(--accent); }
+
+  /* Reveal */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 800px) {
+    #menu-toggle { display: inline-block; }
+    .nav-links {
+      position: absolute; top: 100%; left: 0; right: 0;
+      flex-direction: column; align-items: flex-start; gap: 0;
+      background: var(--bg); border-bottom: 1px solid var(--border);
+      padding: 8px 24px 16px; display: none;
+    }
+    .nav-links.open { display: flex; }
+    .nav-links a { padding: 10px 0; width: 100%; }
+    .nav-links a.active::after { display: none; }
+    .about-grid { grid-template-columns: 1fr; }
+    .status { margin-left: 0; }
+    .milestone-head { flex-wrap: wrap; }
+    .btn-primary { margin-right: 0; margin-bottom: 12px; display: block; text-align: center; }
+    section { padding: 72px 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal { transition: none; opacity: 1; transform: none; }
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+  @media print {
+    .navbar, #back-to-top, .filters, #theme-toggle, #menu-toggle { display: none !important; }
+    .reveal { opacity: 1; transform: none; }
+    body { background: #fff; color: #000; }
+    .project, .card { border: 1px solid #ccc; break-inside: avoid; }
+    section { padding: 24px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="navbar">
+  <a href="#top" class="logo" aria-label="Back to top">RGB</a>
+  <nav class="nav-links" id="nav-links" aria-label="Primary">
+    <a href="#about">About</a>
+    <a href="#journey">Journey</a>
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="nav-right">
+    <button id="theme-toggle" aria-label="Toggle light and dark theme">☀️</button>
+    <button id="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">☰</button>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="container">
+    <p class="hello reveal">Hi, my name is</p>
+    <h1 class="reveal">Reynnier Greg Banaban</h1>
+    <h2 class="reveal">I build data-driven solutions.</h2>
+    <p class="desc reveal">
+      Systems Engineer transitioning into Data Analytics, Machine Learning, and AI-powered applications.
+      I turn operational and business data into insights that support better decisions.
+    </p>
+    <div class="reveal">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="https://github.com/rgb-alt" target="_blank" rel="noopener" class="btn btn-secondary">GitHub Profile</a>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <p class="eyebrow reveal">About</p>
+    <h2 class="reveal">From industrial systems to data science</h2>
+    <div class="about-grid" style="margin-top: 28px;">
+      <div class="card reveal">
+        <p>
+          With experience in industrial automation, system integration, SCADA, and operational technology,
+          I specialize in solving complex technical problems.
+        </p>
+      </div>
+      <div class="card reveal">
+        <p>
+          Today I apply the same analytical mindset to Data Analytics, Machine Learning, and Artificial Intelligence,
+          building solutions that bridge engineering and business decision-making.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="journey">
+  <div class="container">
+    <p class="eyebrow reveal">Bootcamp Journey</p>
+    <h2 class="reveal">Four milestones and a capstone</h2>
+    <p class="section-sub reveal">Each milestone built on the last, from Python fundamentals to a full LLM-powered application.</p>
+
+    <div class="milestone reveal">
+      <div class="milestone-head">
+        <div class="milestone-num">M1</div>
+        <div>
+          <div class="milestone-title">Python Foundations</div>
+          <div class="milestone-sub">Functions, user input, and automation</div>
+        </div>
+        <span class="status">✅ Completed</span>
+      </div>
+      <div class="project-grid">
+        <article class="project">
+          <div class="icon">🧮</div>
+          <h3>Tip Calculator</h3>
+          <p>Python fundamentals project focused on functions, user input, and automation.</p>
+          <div class="tags"><span>Python</span><span>Functions</span></div>
+          <a class="link" href="https://github.com/rgb-alt/uplift_Milestone1_TipCalculator" target="_blank" rel="noopener">View Project →</a>
+        </article>
+      </div>
+    </div>
+
+    <div class="milestone reveal">
+      <div class="milestone-head">
+        <div class="milestone-num">M2</div>
+        <div>
+          <div class="milestone-title">Data Analytics</div>
+          <div class="milestone-sub">EDA, data wrangling, and visualization</div>
+        </div>
+        <span class="status">✅ Completed</span>
+      </div>
+      <div class="project-grid">
+        <article class="project">
+          <div class="icon">✈️</div>
+          <h3>Philippine Airlines Review Analysis</h3>
+          <p>Identified the strongest drivers of passenger recommendation behavior through EDA and correlation analysis.</p>
+          <div class="tags"><span>EDA</span><span>Pandas</span><span>Visualization</span></div>
+          <a class="link" href="https://github.com/rgb-alt/uplift_Milestone_2_Philippine-Airlines-Review-Analysis" target="_blank" rel="noopener">View Project →</a>
+        </article>
+        <article class="project">
+          <div class="icon">📊</div>
+          <h3>Telco Customer Churn Analysis</h3>
+          <p>Explored customer behavior patterns associated with churn risk.</p>
+          <div class="tags"><span>Customer Analytics</span><span>Pandas</span><span>NumPy</span></div>
+          <a class="link" href="https://github.com/rgb-alt/Telco-Customer-Churn-Analysis-Pandas-NumPy" target="_blank" rel="noopener">View Project →</a>
+        </article>
+      </div>
+    </div>
+
+    <div class="milestone reveal">
+      <div class="milestone-head">
+        <div class="milestone-num">M3</div>
+        <div>
+          <div class="milestone-title">Machine Learning</div>
+          <div class="milestone-sub">Exploratory analysis and predictive modeling</div>
+        </div>
+        <span class="status">✅ Completed</span>
+      </div>
+      <div class="project-grid">
+        <article class="project">
+          <div class="icon">📱</div>
+          <h3>Google Play Store Analytics</h3>
+          <p>Machine learning and exploratory analysis of app ratings, installs, and categories.</p>
+          <div class="tags"><span>ML</span><span>Pandas</span><span>Scikit-Learn</span></div>
+          <a class="link" href="https://github.com/rgb-alt/uplift_b3_milestone_3_An-Exploratory-Data-Analysis-and-Machine-Learning-Study-of-Google-Play-App-Sto" target="_blank" rel="noopener">View Project →</a>
+        </article>
+      </div>
+    </div>
+
+    <div class="milestone reveal">
+      <div class="milestone-head">
+        <div class="milestone-num">M4</div>
+        <div>
+          <div class="milestone-title">NLP &amp; LLMs</div>
+          <div class="milestone-sub">Classical NLP compared against large language models</div>
+        </div>
+        <span class="status">✅ Completed</span>
+      </div>
+      <div class="project-grid">
+        <article class="project">
+          <div class="icon">💬</div>
+          <h3>Sentiment Analysis: NLP vs LLMs</h3>
+          <p>Comparison between classical NLP models and modern Large Language Models.</p>
+          <div class="tags"><span>NLP</span><span>LLM</span><span>Python</span></div>
+          <a class="link" href="https://github.com/rgb-alt/uplift_b3_Milestone-4-Sentiment-Analysis-from-Classic-NLP-to-LLMs" target="_blank" rel="noopener">View Project →</a>
+        </article>
+      </div>
+    </div>
+
+    <div class="milestone reveal">
+      <div class="milestone-head">
+        <div class="milestone-num">★</div>
+        <div>
+          <div class="milestone-title">Capstone</div>
+          <div class="milestone-sub">An end-to-end AI application</div>
+        </div>
+        <span class="status">✅ Completed</span>
+      </div>
+      <div class="project-grid">
+        <article class="project capstone">
+          <div class="icon">🛡️</div>
+          <h3>Travel Shield Policy Explainer</h3>
+          <p>Multilingual AI assistant for travel insurance coverage explanations and claims guidance.</p>
+          <div class="tags"><span>Python</span><span>Claude</span><span>RAG</span><span>Streamlit</span></div>
+          <a class="link" href="https://github.com/aln-aimna/capstone-travel-insurance-policy-explainer" target="_blank" rel="noopener">View Project →</a>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects" style="padding-top: 0;">
+  <div class="container">
+    <p class="eyebrow reveal">All Projects</p>
+    <h2 class="reveal">Portfolio at a glance</h2>
+    <p class="section-sub reveal">Seven projects across the bootcamp. Filter by topic to see related work.</p>
+
+    <div class="filters reveal" role="group" aria-label="Filter projects by topic">
+      <button class="filter-btn" data-filter="all" aria-pressed="true">All</button>
+      <button class="filter-btn" data-filter="python" aria-pressed="false">Python</button>
+      <button class="filter-btn" data-filter="analytics" aria-pressed="false">Analytics</button>
+      <button class="filter-btn" data-filter="ml" aria-pressed="false">Machine Learning</button>
+      <button class="filter-btn" data-filter="nlp" aria-pressed="false">NLP &amp; LLM</button>
+      <button class="filter-btn" data-filter="rag" aria-pressed="false">RAG</button>
+    </div>
+
+    <div class="project-grid" id="project-filter-grid">
+      <a class="project reveal" data-tags="python analytics" href="https://github.com/rgb-alt/uplift_Milestone1_TipCalculator" target="_blank" rel="noopener">
+        <div class="icon">🧮</div><h3>Tip Calculator</h3><p>Milestone 1 · Python</p>
+      </a>
+      <a class="project reveal" data-tags="analytics" href="https://github.com/rgb-alt/uplift_Milestone_2_Philippine-Airlines-Review-Analysis" target="_blank" rel="noopener">
+        <div class="icon">✈️</div><h3>Philippine Airlines Review Analysis</h3><p>Milestone 2 · EDA</p>
+      </a>
+      <a class="project reveal" data-tags="analytics python" href="https://github.com/rgb-alt/Telco-Customer-Churn-Analysis-Pandas-NumPy" target="_blank" rel="noopener">
+        <div class="icon">📊</div><h3>Telco Customer Churn Analysis</h3><p>Milestone 2 · Customer Analytics</p>
+      </a>
+      <a class="project reveal" data-tags="ml analytics python" href="https://github.com/rgb-alt/uplift_b3_milestone_3_An-Exploratory-Data-Analysis-and-Machine-Learning-Study-of-Google-Play-App-Sto" target="_blank" rel="noopener">
+        <div class="icon">📱</div><h3>Google Play Store Analytics</h3><p>Milestone 3 · Machine Learning</p>
+      </a>
+      <a class="project reveal" data-tags="nlp python" href="https://github.com/rgb-alt/uplift_b3_Milestone-4-Sentiment-Analysis-from-Classic-NLP-to-LLMs" target="_blank" rel="noopener">
+        <div class="icon">💬</div><h3>Sentiment Analysis: NLP vs LLMs</h3><p>Milestone 4 · NLP &amp; LLMs</p>
+      </a>
+      <a class="project capstone reveal" data-tags="rag python nlp" href="https://github.com/aln-aimna/capstone-travel-insurance-policy-explainer" target="_blank" rel="noopener">
+        <div class="icon">🛡️</div><h3>Travel Shield Policy Explainer</h3><p>Capstone · RAG Application</p>
+      </a>
+    </div>
+    <p class="empty-note" id="empty-note">No projects match this filter yet.</p>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="container">
+    <p class="eyebrow reveal">Skills</p>
+    <h2 class="reveal">Skills &amp; Technologies</h2>
+    <div class="skills-grid" style="margin-top: 32px;">
+      <div class="card skill-box reveal">
+        <h3>Analytics</h3>
+        <ul><li>Python</li><li>SQL</li><li>Pandas</li><li>NumPy</li><li>EDA</li></ul>
+      </div>
+      <div class="card skill-box reveal">
+        <h3>Machine Learning</h3>
+        <ul><li>Scikit-Learn</li><li>Classification</li><li>Regression</li><li>Clustering</li></ul>
+      </div>
+      <div class="card skill-box reveal">
+        <h3>AI</h3>
+        <ul><li>LLMs</li><li>Claude API</li><li>Prompt Engineering</li><li>RAG</li></ul>
+      </div>
+      <div class="card skill-box reveal">
+        <h3>Industrial Systems</h3>
+        <ul><li>SCADA</li><li>IEC 104</li><li>Modbus</li><li>DNP3</li><li>Industrial Integration</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <p class="eyebrow reveal">GitHub</p>
+    <h2 class="reveal">GitHub Statistics</h2>
+    <div class="stats" style="margin-top: 32px;">
+      <img class="reveal" alt="GitHub stats for rgb-alt" loading="lazy" src="https://github-readme-stats.vercel.app/api?username=rgb-alt&show_icons=true&theme=tokyonight">
+      <img class="reveal" alt="Top languages used by rgb-alt" loading="lazy" src="https://github-readme-stats.vercel.app/api/top-langs/?username=rgb-alt&layout=compact&theme=tokyonight">
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top: 0;">
+  <div class="container">
+    <p class="eyebrow reveal">Contact</p>
+    <h2 class="reveal">Let's connect</h2>
+    <div class="card reveal" style="margin-top: 28px;">
+      <p style="color: var(--muted); margin-bottom: 18px;">Open to data analytics, machine learning, and AI roles. The best place to see my work is through my code.</p>
+      <a class="btn btn-secondary" href="https://github.com/rgb-alt" target="_blank" rel="noopener">GitHub · rgb-alt</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">Designed &amp; built by Reynnier Greg Banaban</div>
+</footer>
+
+<button id="back-to-top" aria-label="Back to top">↑</button>
+
+<script>
+  // Theme toggle (remembers choice)
+  (function () {
+    const root = document.documentElement;
+    const btn = document.getElementById('theme-toggle');
+    const saved = localStorage.getItem('theme');
+    if (saved) root.setAttribute('data-theme', saved);
+    const sync = () => { btn.textContent = root.getAttribute('data-theme') === 'light' ? '🌙' : '☀️'; };
+    sync();
+    btn.addEventListener('click', () => {
+      const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+      sync();
+    });
+  })();
+
+  // Mobile menu
+  (function () {
+    const toggle = document.getElementById('menu-toggle');
+    const links = document.getElementById('nav-links');
+    toggle.addEventListener('click', () => {
+      const open = links.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.textContent = open ? '✕' : '☰';
+    });
+    links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      links.classList.remove('open');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.textContent = '☰';
+    }));
+  })();
+
+  // Scroll reveal
+  (function () {
+    const items = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) { items.forEach(i => i.classList.add('visible')); return; }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    items.forEach(i => io.observe(i));
+  })();
+
+  // Active nav link on scroll
+  (function () {
+    const links = [...document.querySelectorAll('.nav-links a')];
+    const map = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+    const sections = [...map.keys()].map(id => document.getElementById(id)).filter(Boolean);
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          links.forEach(l => l.classList.remove('active'));
+          const link = map.get(e.target.id);
+          if (link) link.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach(s => io.observe(s));
+  })();
+
+  // Back to top button
+  (function () {
+    const btn = document.getElementById('back-to-top');
+    window.addEventListener('scroll', () => {
+      btn.classList.toggle('show', window.scrollY > 600);
+    }, { passive: true });
+    btn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  })();
+
+  // Project tag filter
+  (function () {
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('#project-filter-grid .project');
+    const empty = document.getElementById('empty-note');
+    buttons.forEach(btn => btn.addEventListener('click', () => {
+      const f = btn.dataset.filter;
+      buttons.forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+      let shown = 0;
+      cards.forEach(card => {
+        const match = f === 'all' || card.dataset.tags.split(' ').includes(f);
+        card.hidden = !match;
+        if (match) shown++;
+      });
+      empty.style.display = shown ? 'none' : 'block';
+    }));
+  })();
+</script>
+</body>
+</html>
